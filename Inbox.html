@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffc00">
+<title>مساعد استعادة الستريك</title>
+<style>
+:root{--yellow:#fffc00;--ink:#171717;--muted:#6b6b6b;--line:#e8e8e8;--bg:#f7f7f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
+header{background:var(--yellow);padding:26px 18px 22px;border-radius:0 0 24px 24px}
+header h1{font-size:24px;margin:0 0 6px;font-weight:900}header p{margin:0;color:#333;font-size:14px}
+main{max-width:620px;margin:18px auto;padding:0 14px 40px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:14px;box-shadow:0 3px 14px #00000008}
+h2{font-size:17px;margin:0 0 14px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #d8d8d8;border-radius:12px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:#aaa;box-shadow:0 0 0 3px #fffc0055}
+textarea{min-height:94px;resize:vertical}
+button{border:0;border-radius:13px;padding:13px 15px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.primary{background:var(--yellow);color:#111;width:100%}.secondary{background:#f0f0ed;color:#111}.danger{background:#fff0f0;color:#a11}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.friend{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #eee}
+.friend:last-child{border-bottom:0}.friend small{display:block;color:var(--muted);margin-top:3px}
+.friend button{padding:8px 10px;font-size:13px}
+.note{font-size:12px;line-height:1.65;color:var(--muted);margin:10px 2px 0}
+.status{font-size:13px;color:#246b35;min-height:20px;margin-top:8px}
+.hidden{display:none!important}
+.pill{display:inline-block;background:#fffbd0;border-radius:99px;padding:5px 9px;font-size:11px;font-weight:700}
+footer{text-align:center;color:#777;font-size:11px;padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🔥 مساعد استعادة الستريك</h1>
+  <p>احفظ بياناتك وأصدقاءك، وجهّز طلب دعم سناب بسهولة.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>بيانات حسابك</h2>
+    <label for="account">اسم مستخدم سناب شات</label>
+    <input id="account" autocomplete="username" placeholder="username">
+    <label for="email">البريد الإلكتروني المرتبط بالحساب</label>
+    <input id="email" type="email" autocomplete="email" placeholder="name@example.com">
+    <label for="phone">رقم الجوال مع رمز الدولة</label>
+    <input id="phone" type="tel" autocomplete="tel" placeholder="+9665XXXXXXXX">
+    <button class="secondary" style="width:100%;margin-top:14px" id="saveProfile">حفظ بياناتي على هذا الجهاز</button>
+    <div class="status" id="profileStatus" aria-live="polite"></div>
+    <p class="note">بياناتك تُحفظ محلياً في متصفح Safari على جهازك. لا تكتب كلمة مرور سناب هنا.</p>
+  </section>
+
+  <section class="card">
+    <h2>أضف صديق</h2>
+    <label for="friendName">الاسم اللي يظهر لك بالموقع</label>
+    <input id="friendName" placeholder="مثلاً: أحمد">
+    <label for="friendUser">يوزر سناب شات للصديق</label>
+    <input id="friendUser" placeholder="friend_username">
+    <button class="primary" style="margin-top:14px" id="addFriend">＋ إضافة للقائمة</button>
+    <div class="status" id="friendStatus" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>اختر الشخص</h2>
+    <div id="friends"><p class="note">ما أضفت أي صديق للحين.</p></div>
+    <div id="requestArea" class="hidden">
+      <div style="height:1px;background:#eee;margin:14px 0"></div>
+      <span class="pill" id="selectedLabel"></span>
+      <label for="chatType">نوع الدردشة</label>
+      <select id="chatType"><option value="فردية">مع صديق واحد</option><option value="مجموعة">مجموعة</option></select>
+      <div id="groupWrap" class="hidden">
+        <label for="groupName">اسم الدردشة الجماعية (اختياري)</label>
+        <input id="groupName" placeholder="اسم المجموعة">
+      </div>
+      <label for="description">وصف المشكلة</label>
+      <textarea id="description">اختفى الستريك بيني وبين هذا الصديق، وأرغب في التحقق من إمكانية استعادته. شكراً لكم.</textarea>
+      <button class="primary" id="prepare" style="margin-top:14px">فتح نموذج سناب وتجهيز بيانات الطلب</button>
+      <p class="note">سناب يمنع المواقع الخارجية من تعبئة حقول صفحته مباشرة. بعد فتح النموذج، استخدم أزرار النسخ هنا والصق كل قيمة في خانتها، ثم راجع الطلب وأرسله بنفسك.</p>
+      <div id="copyArea" class="hidden">
+        <div style="height:1px;background:#eee;margin:14px 0"></div>
+        <h2>انسخ البيانات والصقها في نموذج سناب</h2>
+        <div id="copyButtons"></div>
+      </div>
+    </div>
+  </section>
+  <footer>أداة مساعدة مستقلة — غير تابعة لسناب شات.</footer>
+</main>
+<script>
+const KEY='streak_helper_v1';
+let data={profile:{account:'',email:'',phone:''},friends:[]}, selected=null;
+const $=id=>document.getElementById(id);
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==='object')data={...data,...x};}catch(e){}
+$('account').value=data.profile.account||'';$('email').value=data.profile.email||'';$('phone').value=data.profile.phone||'';render();}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));}
+$('saveProfile').onclick=()=>{data.profile={account:$('account').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim()};persist();$('profileStatus').textContent='تم حفظ البيانات على هذا الجهاز.';};
+$('addFriend').onclick=()=>{const name=$('friendName').value.trim(),username=$('friendUser').value.trim().replace(/^@/,'');if(!name||!username){$('friendStatus').textContent='اكتب الاسم واليوزر أولاً.';return;}data.friends.push({id:Date.now().toString(),name,username});persist();$('friendName').value='';$('friendUser').value='';$('friendStatus').textContent='انضاف الصديق للقائمة.';render();};
+function render(){const host=$('friends');host.innerHTML='';if(!data.friends.length){host.innerHTML='<p class="note">ما أضفت أي صديق للحين.</p>';return;}data.friends.forEach(f=>{const d=document.createElement('div');d.className='friend';const info=document.createElement('div');info.innerHTML='<strong></strong><small></small>';info.querySelector('strong').textContent=f.name;info.querySelector('small').textContent='@'+f.username;const actions=document.createElement('div');actions.className='row';const choose=document.createElement('button');choose.className='secondary';choose.textContent='اختيار';choose.onclick=()=>selectFriend(f.id);const del=document.createElement('button');del.className='danger';del.textContent='حذف';del.onclick=()=>{data.friends=data.friends.filter(x=>x.id!==f.id);if(selected===f.id){selected=null;$('requestArea').classList.add('hidden');}persist();render();};actions.append(choose,del);d.append(info,actions);host.append(d);});}
+function selectFriend(id){selected=id;const f=data.friends.find(x=>x.id===id);$('selectedLabel').textContent=f.name+' — @'+f.username;$('requestArea').classList.remove('hidden');$('copyArea').classList.add('hidden');}
+$('chatType').onchange=()=>{$('groupWrap').classList.toggle('hidden',$('chatType').value!=='مجموعة');};
+$('prepare').onclick=()=>{if(!selected)return;const f=data.friends.find(x=>x.id===selected);if(!f)return;
+const fields=[
+['اسم مستخدم حسابك',data.profile.account],
+['عنوان البريد الإلكتروني',data.profile.email],
+['البريد الإلكتروني المرتبط بحساب سناب',data.profile.email],
+['رقم الجوال',data.profile.phone],
+['نوع الدردشة',$('chatType').value],
+['اسم مستخدم الصديق',f.username],
+['اسم الدردشة الجماعية',$('chatType').value==='مجموعة'?$('groupName').value.trim():''],
+['الوصف',$('description').value.trim()]
+].filter(x=>x[1]);
+const area=$('copyButtons');area.innerHTML='';fields.forEach(([label,value])=>{const wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:center;margin:8px 0';const txt=document.createElement('div');txt.style.cssText='flex:1;min-width:0;font-size:13px';const strong=document.createElement('strong');strong.textContent=label;const val=document.createElement('div');val.style.cssText='color:#666;overflow-wrap:anywhere';val.textContent=value;txt.append(strong,val);const btn=document.createElement('button');btn.className='secondary';btn.textContent='نسخ';btn.onclick=async()=>{try{await navigator.clipboard.writeText(value);btn.textContent='تم النسخ ✓';setTimeout(()=>btn.textContent='نسخ',1300);}catch(e){const t=document.createElement('textarea');t.value=value;document.body.append(t);t.select();document.execCommand('copy');t.remove();btn.textContent='تم النسخ ✓';setTimeout(()=>btn.textContent='نسخ',1300);}};wrap.append(txt,btn);area.append(wrap);});
+$('copyArea').classList.remove('hidden');window.open('https://help.snapchat.com/hc/ar/requests/new?co=true&ticket_form_id=149423','_blank','noopener');};
+load();
+</script>
+</body>
+</html>
